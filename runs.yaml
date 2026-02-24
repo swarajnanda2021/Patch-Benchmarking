@@ -1,0 +1,107 @@
+defaults:
+  feature_dim: 768
+  checkpoint_interval: 10000
+  include_final: true
+  seed: 42
+
+  skip:
+    task_agnostic: true
+    segmentation: false
+
+  datasets:
+    classification: [PCam, MHIST, BRACS, MiDOG]
+    segmentation: [PanNuke]
+
+  magnifications:
+    PanNuke: "40x"
+    MonuSeg: "40x"
+    GLAS: "40x"
+    BCSS: "40x"
+
+  classification:
+    monte_carlo_iterations: 10
+    weight_decay_values: [1.0e-5, 1.0e-4, 1.0e-3, 1.0e-2, 1.0e-1]
+    learning_rate: 0.1
+    early_stop_patience: 10
+    max_epochs: 100
+    batch_size: 64
+
+  segmentation_training:
+    learning_rate: 5.0e-5
+    weight_decay: 1.0e-5
+    early_stop_patience: 10
+    max_epochs: 100
+    val_split: 0.2
+    batch_size: 8
+
+  feature_extraction:
+    batch_size: 64
+    num_workers: 4
+
+  augmentation:
+    sample_size: 1000
+    augmentations_per_image: 50
+    global_size: 224
+    local_size: 96
+    n_local_crops: 1
+    global_crop_scale: [0.4, 1.0]
+    local_crop_scale: [0.05, 0.4]
+
+  convergence:
+    start_size: 10000
+    step_size: 1000
+    threshold: 0.001
+    min_steps: 5
+    confidence_level: 0.95
+    bootstrap_samples: 20
+
+runs:
+  dinov2_standard:
+    checkpoint_dir: /data1/vanderbc/nandas1/TCGA_Dinov2_ViT-B_run2/logs
+
+  dinov2_mixed:
+    checkpoint_dir: /data1/vanderbc/nandas1/TCGA_TMEDinov2_version2_ViT-B/logs
+
+  dinov2_masked:
+    checkpoint_dir: /data1/vanderbc/nandas1/TCGA_TMEDinov2_version3_ViT-B/logs
+
+  dinov2_random_masking:
+    checkpoint_dir: /data1/vanderbc/nandas1/TCGA_TMEDinov2_version4_random_masking_ViT-B/logs
+
+  dinov2_seqpacking:
+    checkpoint_dir: /data1/vanderbc/nandas1/TCGA_TMEDinov3_ViT-B_B4_seqpacking/logs
+    skip:
+      task_agnostic: false
+
+  dino_v1_standard:
+    checkpoint_dir: /data1/vanderbc/nandas1/TCGA_Dino_ViT-B_run2/logs
+
+  dino_v1_tme_v2:
+    checkpoint_dir: /data1/vanderbc/nandas1/TCGA_TMEDinov1_version2_ViT-B/logs
+
+  dino_v1_tme_v3:
+    checkpoint_dir: /data1/vanderbc/nandas1/TCGA_TMEDinov1_version3_ViT-B/logs
+
+  dinov2_vitl_standard:
+    checkpoint_dir: /data1/vanderbc/nandas1/TCGA_Dinov2_ViT-L/logs
+    feature_dim: 1024
+
+  fm_vitb_standard:
+    checkpoint_dir: /data1/vanderbc/nandas1/FoundationModel_ViT-B_p16_b1024/logs
+
+  fm_vitb_adios:
+    checkpoint_dir: /data1/vanderbc/nandas1/FoundationModel_ViT-B_p16_b1024_adios/logs
+
+  fm_vitb_cellvit:
+    checkpoint_dir: /data1/vanderbc/nandas1/FoundationModel_ViT-B_p16_b1024_cellvit/logs
+
+  fm_vitb_random:
+    checkpoint_dir: /data1/vanderbc/nandas1/FoundationModel_ViT-B_p16_b1024_random/logs
+
+  fm_vitl_standard:
+    checkpoint_dir: /data1/vanderbc/nandas1/FoundationModel_ViT-L_p16_b2048/logs
+    feature_dim: 1024
+
+  fm_vitl_adios:
+    checkpoint_dir: /data1/vanderbc/nandas1/FoundationModel_ViT-L_p16_b2048_adios/logs
+    feature_dim: 1024

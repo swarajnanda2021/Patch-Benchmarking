@@ -1,0 +1,25 @@
+dataset_paths:
+  PCam: /data1/vanderbc/nandas1/Benchmarks/PatchCamelyon_unnormalized
+  MHIST: /data1/vanderbc/nandas1/Benchmarks/MHIST_patches_unnormalized
+  CRC: /data1/vanderbc/nandas1/Benchmarks/CRC_unnormalized
+  BRACS: /data1/vanderbc/nandas1/Benchmarks/BRACS
+  MiDOG: /data1/vanderbc/nandas1/Benchmarks/MiDOG++/classification/
+  PanNuke: /data1/vanderbc/nandas1/Benchmarks/PanNuke_patches_unnormalized
+  MonuSeg: /data1/vanderbc/nandas1/Benchmarks/MonuSeg_patches_unnormalized
+  GLAS: ""
+  BCSS: ""
+
+output_base_dir: /data1/vanderbc/nandas1/PostProc/benchmark_results
+
+normalization:
+  mean: [0.6816, 0.5640, 0.7232]
+  std: [0.1617, 0.1714, 0.1389]
+
+conda_env: ssl-v1
+
+slurm:
+  partition: gpu
+  gpus: 4
+  cpus_per_task: 24
+  memory: 256G
+  time: "5-00:00:00"
